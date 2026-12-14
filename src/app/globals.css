@@ -80,6 +80,8 @@ h3 {
 
 /* Wide but short screens (laptops up to 940px tall): the hero compacts so it fits. */
 @custom-variant short (@media (min-width: 64rem) and (max-height: 940px));
+/* Very short laptop screens (e.g. 1280x720): trim the hero's padding too. */
+@custom-variant tiny (@media (min-width: 64rem) and (max-height: 760px));
 
 /* ---- Homepage hero: cinematic motion ---- */
 @keyframes hero-kenburns-a {
