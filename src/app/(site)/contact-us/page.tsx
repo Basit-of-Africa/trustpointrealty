@@ -27,7 +27,7 @@ export default function ContactPage() {
               <div className="mt-14"><GoldButton href={contact.whatsappContact} external>Contact us</GoldButton></div>
             </div>
             <iframe
-              title="Map: TrustPoint Realty office at Gastab Filling Station, Sango-Eleyele Road, Ibadan"
+              title={`Map: TrustPoint Realty office at ${contact.officeAddress}`}
               src={contact.mapEmbed}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

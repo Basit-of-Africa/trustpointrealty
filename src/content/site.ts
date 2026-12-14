@@ -17,8 +17,8 @@ const wp = (path: string) => `https://trustpointrealty.ng/wp-content/uploads/${p
 const img = (file: string) => `/images/${file}`;
 
 export const contact = {
-  topBarAddress: "68, Okediji Avenue, Beside Ibadan Business School, Bodija, Ibadan",
-  officeAddress: "Gastab Filling Station, Sango-Eleyele Road, Sango, Ibadan, Oyo State",
+  topBarAddress: "68, Okediji Avenue, Bodija, Ibadan, Nigeria",
+  officeAddress: "68, Okediji Avenue, Bodija, Ibadan, Nigeria",
   phones: ["07025050037", "07025050038"],
   emails: ["hello@trustpointrealty.ng", "info@trustpointrealty.ng"],
   whatsappBooking: "https://wa.me/2347025050038",
@@ -26,7 +26,7 @@ export const contact = {
   callHref: "tel:+2347025050038",
   hours: ["Mon - Sat 8:00 - 17:30,", "Sunday - CLOSED"],
   mapEmbed:
-    "https://maps.google.com/maps?q=Gastab%20Filling%20Station%2C%20Sango-Eleyele%20Road%2C%20Ibadan&z=16&output=embed",
+    "https://maps.google.com/maps?q=68%20Okediji%20Avenue%2C%20Bodija%2C%20Ibadan%2C%20Nigeria&z=16&output=embed",
 };
 
 /** The live site's social icons all link back to the page itself; set real URLs here. */
