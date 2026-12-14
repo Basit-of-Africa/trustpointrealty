@@ -1,11 +1,12 @@
 import Link from "next/link";
 import type React from "react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { ArrowRight, CalendarCheck, ChevronRight, MapPin, Plus, Quote } from "lucide-react";
 import { contact, estateFeatures, estates, faqs, images, services, stats, testimonials, whyChoose } from "@/content/site";
 import { Icon } from "./icons";
 import { IllustrativeTag, Skyline } from "./brand";
 import { QuoteForm } from "./quote-form";
+import { CountUp } from "./motion";
 
 /* eslint-disable @next/next/no-img-element -- static images from public/images */
 
@@ -14,6 +15,9 @@ export const Container = ({ children, className = "", style }: { children: React
 );
 
 const shadow = "shadow-[0_18px_50px_-24px_rgba(4,11,32,0.28)]";
+
+/** Stagger delay for the nth item of a revealed group. */
+const stagger = (i: number, step = 110): CSSProperties => ({ ["--reveal-delay" as string]: `${i * step}ms` });
 
 /**
  * Buttons come in pairs, as in the reference designs: a solid gold one and
@@ -32,10 +36,11 @@ export function Button({
   dark?: boolean;
   external?: boolean;
 }) {
-  const base = "inline-flex items-center justify-center gap-2 px-7 py-3.5 text-[15px] font-semibold transition";
+  const base =
+    "group/btn inline-flex items-center justify-center gap-2 px-7 py-3.5 text-[15px] font-semibold transition duration-200 hover:-translate-y-0.5 active:translate-y-0 [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:translate-x-0.5 hover:[&_svg]:-rotate-6";
   const cls =
     variant === "solid"
-      ? `${base} bg-accent-500 text-brand-900 hover:bg-accent-600`
+      ? `${base} bg-accent-500 text-brand-900 hover:bg-accent-600 hover:shadow-[0_12px_24px_-12px_rgba(245,163,24,0.8)]`
       : dark
         ? `${base} border border-white/70 text-white hover:bg-white hover:text-brand-900`
         : `${base} border border-zinc-300 bg-white text-accent-700 hover:border-accent-500`;
@@ -79,11 +84,11 @@ export function Kicker({ children, className = "text-tp-orange" }: { children: R
 export function SplitHeading({ kicker, title, text, kickerClass }: { kicker: string; title: string; text: string; kickerClass?: string }) {
   return (
     <Container className="grid gap-6 py-[60px] md:grid-cols-2 md:gap-[40px]">
-      <div>
+      <div data-reveal>
         <Kicker className={kickerClass}>{kicker}</Kicker>
         <h2 className="mt-3 text-4xl leading-tight font-bold text-brand-900 lg:text-[44px]">{title}</h2>
       </div>
-      <p className="self-end leading-7 md:pb-2">{text}</p>
+      <p className="self-end leading-7 md:pb-2" data-reveal style={stagger(1, 150)}>{text}</p>
     </Container>
   );
 }
@@ -91,7 +96,7 @@ export function SplitHeading({ kicker, title, text, kickerClass }: { kicker: str
 /** Centred section heading with a subtitle. */
 export function CenteredHeading({ title, text, kicker }: { title: string; text?: ReactNode; kicker?: string }) {
   return (
-    <div className="mx-auto max-w-2xl text-center">
+    <div className="mx-auto max-w-2xl text-center" data-reveal>
       {kicker && <Kicker>{kicker}</Kicker>}
       <h2 className="mt-2 text-4xl font-bold text-brand-900 lg:text-[44px]">{title}</h2>
       {text && <p className="mt-4 leading-7">{text}</p>}
@@ -112,10 +117,10 @@ export function ServiceRows() {
     <div className="space-y-20 lg:space-y-28">
       {services.map((s, i) => (
         <div key={s.title} className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
-          <div className={`overflow-hidden rounded-2xl ${shadow} ${i % 2 ? "lg:order-2" : ""}`}>
+          <div data-reveal={i % 2 ? "right" : "left"} className={`overflow-hidden rounded-2xl ${shadow} ${i % 2 ? "lg:order-2" : ""}`}>
             <img src={s.image} alt={s.title} loading="lazy" className="aspect-[4/3] w-full bg-zinc-100 object-cover transition duration-700 hover:scale-105" />
           </div>
-          <div>
+          <div data-reveal style={stagger(1, 160)}>
             <Kicker>{serviceKickers[i]}</Kicker>
             <h3 className="mt-3 text-3xl leading-tight font-bold text-brand-900 lg:text-[40px]">{serviceHeadlines[i]}</h3>
             <p className="mt-6 leading-7">{s.text}</p>
@@ -151,8 +156,8 @@ export function ProjectCards() {
   return (
     <div className="grid gap-x-8 gap-y-12 md:grid-cols-2">
       {estates.map((e) => (
-        <article key={e.slug} className="group">
-          <Link href={`/${e.slug}`} className="relative block overflow-hidden rounded-2xl">
+        <article key={e.slug} className="group" data-reveal style={stagger(estates.indexOf(e) % 2, 140)}>
+          <Link href={`/${e.slug}`} className="relative block overflow-hidden rounded-2xl transition duration-500 group-hover:-translate-y-1 group-hover:shadow-[0_24px_50px_-24px_rgba(4,11,32,0.45)]">
             <img src={e.image} alt="" loading="lazy" className="aspect-[4/3] w-full bg-zinc-200 object-cover transition duration-700 group-hover:scale-105" />
             <span className="absolute top-4 left-4 rounded-md bg-white/85 px-2.5 py-1 text-xs font-semibold text-brand-900 backdrop-blur">Estate Package</span>
             <IllustrativeTag />
@@ -178,7 +183,9 @@ export function StatsRow({ className = "", compact = false }: { className?: stri
     <div className={`grid grid-cols-2 lg:grid-cols-4 ${className}`}>
       {stats.map((s, i) => (
         <div key={s.label} className={`px-4 py-5 text-center ${compact ? "short:py-2" : ""} ${i % 2 ? "border-l border-white/20" : ""} ${i === 2 ? "lg:border-l" : ""}`}>
-          <div className={`font-heading text-4xl font-bold text-white lg:text-[46px] ${compact ? "short:text-[34px]" : ""}`}>{s.value}</div>
+          <div className={`font-heading text-4xl font-bold text-white lg:text-[46px] ${compact ? "short:text-[34px]" : ""}`}>
+            <CountUp value={s.value} delay={(compact ? 1000 : 0) + i * 120} />
+          </div>
           <div className="mt-1 text-[15px] text-white/80">{s.label}</div>
         </div>
       ))}
@@ -199,15 +206,15 @@ export function StatsBand() {
  * Centred amenity-style card. `tone` gives the two accent cards from the
  * reference design: a soft gold one and a dark one.
  */
-function FeatureCard({ icon, title, text, tone = "plain" }: { icon: string; title: string; text: string; tone?: "plain" | "soft" | "dark" }) {
+function FeatureCard({ icon, title, text, tone = "plain", index = 0 }: { icon: string; title: string; text: string; tone?: "plain" | "soft" | "dark"; index?: number }) {
   const tones = {
     plain: "bg-white border border-zinc-200",
     soft: "bg-accent-50 border border-accent-100",
     dark: "bg-brand-900 border border-brand-900 text-white",
   };
   return (
-    <div className={`rounded-2xl px-8 py-10 text-center transition hover:-translate-y-1 ${tones[tone]} ${shadow}`}>
-      <Icon name={icon} className={`mx-auto h-10 w-10 ${tone === "dark" ? "text-accent-500" : "text-tp-orange"}`} />
+    <div data-reveal style={stagger(index % 3)} className={`group rounded-2xl px-8 py-10 text-center transition duration-300 hover:-translate-y-1.5 ${tones[tone]} ${shadow}`}>
+      <Icon name={icon} className={`mx-auto h-10 w-10 transition duration-300 group-hover:scale-115 group-hover:-rotate-8 ${tone === "dark" ? "text-accent-500" : "text-tp-orange"}`} />
       <h3 className={`mt-5 text-[22px] font-bold ${tone === "dark" ? "text-white" : "text-brand-900"}`}>{title}</h3>
       <p className={`mt-3 leading-7 ${tone === "dark" ? "text-white/80" : ""}`}>{text}</p>
     </div>
@@ -224,7 +231,7 @@ export function EstateFeatures() {
         />
         <div className="mx-auto mt-14 grid max-w-[1000px] gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {estateFeatures.map((f, i) => (
-            <FeatureCard key={f.title} {...f} tone={i === 1 ? "soft" : i === estateFeatures.length - 1 ? "dark" : "plain"} />
+            <FeatureCard key={f.title} {...f} index={i} tone={i === 1 ? "soft" : i === estateFeatures.length - 1 ? "dark" : "plain"} />
           ))}
         </div>
       </Container>
@@ -241,7 +248,7 @@ export function WhyChoose() {
         text="Choose TrustPoint Realty for a trusted partner who will guide you through the real estate process with professionalism, personalized attention, and a commitment to your success."
       />
       <Container className="grid gap-6 md:grid-cols-3">
-        {whyChoose.map((w, i) => <FeatureCard key={w.title} {...w} tone={i === 1 ? "soft" : "plain"} />)}
+        {whyChoose.map((w, i) => <FeatureCard key={w.title} {...w} index={i} tone={i === 1 ? "soft" : "plain"} />)}
       </Container>
     </section>
   );
@@ -252,8 +259,10 @@ export function CtaSkyline() {
   return (
     <section className="bg-white px-5 py-10">
       <div className="relative mx-auto max-w-[1326px] overflow-hidden rounded-[30px] bg-brand-900 px-6 py-[90px] sm:px-[100px]">
-        <Skyline className="absolute inset-x-0 bottom-0 h-[30%] w-full text-[#1c2640]" />
-        <div className="relative">
+        <div data-reveal="rise" className="absolute inset-x-0 bottom-0 h-[30%]" style={{ ["--reveal-delay" as string]: "150ms" }}>
+          <Skyline className="h-full w-full text-[#1c2640]" />
+        </div>
+        <div className="relative" data-reveal>
           <Kicker className="text-accent-500">#Your Real Estate TrustPoint</Kicker>
           <h2 className="mt-5 max-w-[900px] text-4xl leading-tight font-bold text-white lg:text-[56px]">
             Let us assist you at every stage of your real estate journey.
@@ -302,9 +311,9 @@ export function Testimonials() {
         text="Real stories, real results. Hear from our satisfied clients who have experienced exceptional service and support from our agency."
       />
       <Container className="grid gap-6 md:grid-cols-3">
-        {testimonials.map((t) => (
-          <figure key={t.name} className={`flex flex-col rounded-2xl border border-zinc-200 bg-white p-9 ${shadow}`}>
-            <Quote className="h-9 w-9 text-accent-500" aria-hidden />
+        {testimonials.map((t, i) => (
+          <figure key={t.name} data-reveal style={stagger(i, 130)} className={`group flex flex-col rounded-2xl border border-zinc-200 bg-white p-9 transition duration-300 hover:-translate-y-1.5 hover:border-accent-100 ${shadow}`}>
+            <Quote className="h-9 w-9 text-zinc-300 transition duration-300 group-hover:-rotate-6 group-hover:text-accent-500" aria-hidden />
             <blockquote className="mt-6 flex-1 text-lg leading-8 text-brand-900">{t.quote}</blockquote>
             <figcaption className="mt-8 flex items-center gap-3">
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-900 font-heading text-sm font-bold text-accent-500" aria-hidden>
@@ -330,12 +339,12 @@ export function Faq() {
         <CenteredHeading kicker="Learn More From" title="Frequently Asked Questions" text="This is where all the answers to your questions are." />
         <div className="mx-auto mt-12 max-w-3xl space-y-4">
           {faqs.map((f, i) => (
-            <details key={f.q} open={i === 0} className="group rounded-xl border border-zinc-300 bg-white transition open:border-tp-orange">
+            <details key={f.q} open={i === 0} data-reveal style={stagger(i, 90)} className="group rounded-xl border border-zinc-300 bg-white transition-colors duration-300 open:border-tp-orange hover:border-zinc-400">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-[17px] font-semibold text-brand-900 group-open:text-tp-orange">
                 {f.q.replace(/^\d+\.\s*/, "")}
                 <Plus className="h-5 w-5 shrink-0 transition duration-300 group-open:rotate-45" aria-hidden />
               </summary>
-              <p className="px-6 pb-6 leading-7">{f.a}</p>
+              <p className="faq-answer px-6 pb-6 leading-7">{f.a}</p>
             </details>
           ))}
         </div>

@@ -120,3 +120,28 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
   .hero-kenburns-a, .hero-kenburns-b, .hero-rise { animation: none; }
 }
+
+/* ---- Scroll reveals & micro-interactions (see components/site/motion.tsx) ---- */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
+}
+.reveal-ready [data-reveal="left"] { transform: translate3d(-48px, 0, 0); }
+.reveal-ready [data-reveal="right"] { transform: translate3d(48px, 0, 0); }
+.reveal-ready [data-reveal="rise"] { transform: translate3d(0, 60%, 0); }
+.reveal-ready [data-reveal][data-revealed] { opacity: 1; transform: none; }
+
+/* FAQ answers ease in when a question opens */
+@keyframes faq-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+details[open] > .faq-answer { animation: faq-in 0.35s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready [data-reveal] { opacity: 1; transform: none; transition: none; }
+  details[open] > .faq-answer { animation: none; }
+}
