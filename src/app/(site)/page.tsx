@@ -24,7 +24,7 @@ export default function HomePage() {
   return (
     <>
       {/* Cinematic full-screen hero: the header floats over it; stats sit on its bottom edge. */}
-      <section className="relative flex min-h-[720px] flex-col overflow-hidden bg-brand-900 sm:py-[50px] lg:min-h-[calc(100svh-65px)]">
+      <section className="relative flex min-h-[720px] flex-col overflow-hidden bg-brand-900 py-[50px] sm:py-[100px] lg:min-h-[calc(100svh-65px)]">
         <HeroSlideshow slides={images.heroSlides} />
         {/* Grade: navy wash from the left, deep fade at the bottom, vignette, grain */}
         <div className="absolute inset-0 bg-gradient-to-r from-brand-900/95 via-brand-900/60 to-brand-900/10" />

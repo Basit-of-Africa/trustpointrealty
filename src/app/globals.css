@@ -78,8 +78,8 @@ h3 {
   @apply font-medium text-accent-700 hover:text-brand-900 hover:underline;
 }
 
-/* Wide but short screens (e.g. 1366x768 laptops): the hero compacts so it fits. */
-@custom-variant short (@media (min-width: 64rem) and (max-height: 820px));
+/* Wide but short screens (laptops up to 940px tall): the hero compacts so it fits. */
+@custom-variant short (@media (min-width: 64rem) and (max-height: 940px));
 
 /* ---- Homepage hero: cinematic motion ---- */
 @keyframes hero-kenburns-a {
