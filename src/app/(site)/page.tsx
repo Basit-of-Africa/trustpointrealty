@@ -32,12 +32,12 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(4,11,32,0.65)_100%)]" />
         <div className="hero-grain pointer-events-none absolute inset-0" />
 
-        <Container className="relative flex w-full flex-1 items-center pt-[96px] pb-14 sm:px-[70px] sm:pt-[56px] sm:pb-[100px] short:pt-[40px] short:pb-16 tiny:pt-[48px] tiny:pb-12">
+        <Container className="relative flex w-full flex-1 items-center pt-[96px] pb-14 sm:px-[70px] sm:pt-[56px] sm:pb-[100px] short:pt-[24px] short:pb-16 tiny:pt-[48px] tiny:pb-12">
           <div className="max-w-[880px]">
             <h1 className="hero-rise max-w-[800px] text-5xl leading-[1.04] font-bold tracking-tight text-white drop-shadow-[0_4px_30px_rgba(4,11,32,0.6)] sm:text-6xl lg:text-[78px] short:text-[clamp(60px,8.6vh,76px)]" style={{ animationDelay: "200ms" }}>
               {heroTitle.lead} <span className="text-accent-500">{heroTitle.last}</span>
             </h1>
-            <p className="hero-rise mt-6 max-w-[580px] text-lg short:mt-4 short:text-base leading-relaxed text-white/85" style={{ animationDelay: "600ms" }}>{hero.text}</p>
+            <p className="hero-rise mt-6 max-w-[760px] text-lg leading-relaxed text-white/85 sm:text-xl lg:text-[22px] short:mt-4 short:text-[clamp(18px,2.3vh,20px)]" style={{ animationDelay: "600ms" }}>{hero.text}</p>
             <div className="hero-rise mt-8 flex flex-wrap gap-3 short:mt-6" style={{ animationDelay: "800ms" }}>
               <Button href={contact.whatsappBooking}>Book Site Tour <CalendarCheck className="h-5 w-5" aria-hidden /></Button>
               <Button href={contact.callHref} variant="outline" dark>Call Us Today <Phone className="h-4 w-4" aria-hidden /></Button>
