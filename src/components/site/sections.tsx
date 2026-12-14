@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type React from "react";
 import type { ReactNode } from "react";
 import { ArrowRight, CalendarCheck, ChevronRight, MapPin, Plus, Quote } from "lucide-react";
 import { contact, estateFeatures, estates, faqs, images, services, stats, testimonials, whyChoose } from "@/content/site";
@@ -8,8 +9,8 @@ import { QuoteForm } from "./quote-form";
 
 /* eslint-disable @next/next/no-img-element -- static images from public/images */
 
-export const Container = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
-  <div className={`mx-auto max-w-[1240px] px-5 ${className}`}>{children}</div>
+export const Container = ({ children, className = "", style }: { children: ReactNode; className?: string; style?: React.CSSProperties }) => (
+  <div className={`mx-auto max-w-[1240px] px-5 ${className}`} style={style}>{children}</div>
 );
 
 const shadow = "shadow-[0_18px_50px_-24px_rgba(4,11,32,0.28)]";
@@ -172,12 +173,12 @@ export function ProjectCards() {
 }
 
 /** The four headline numbers, divided by thin lines. */
-export function StatsRow({ className = "" }: { className?: string }) {
+export function StatsRow({ className = "", compact = false }: { className?: string; compact?: boolean }) {
   return (
     <div className={`grid grid-cols-2 lg:grid-cols-4 ${className}`}>
       {stats.map((s, i) => (
-        <div key={s.label} className={`px-4 py-5 text-center ${i % 2 ? "border-l border-white/20" : ""} ${i === 2 ? "lg:border-l" : ""}`}>
-          <div className="font-heading text-4xl font-bold text-white lg:text-[46px]">{s.value}</div>
+        <div key={s.label} className={`px-4 py-5 text-center ${compact ? "short:py-2" : ""} ${i % 2 ? "border-l border-white/20" : ""} ${i === 2 ? "lg:border-l" : ""}`}>
+          <div className={`font-heading text-4xl font-bold text-white lg:text-[46px] ${compact ? "short:text-[34px]" : ""}`}>{s.value}</div>
           <div className="mt-1 text-[15px] text-white/80">{s.label}</div>
         </div>
       ))}
@@ -349,7 +350,7 @@ export function QuoteSection() {
     <section className="bg-tp-light py-[90px]">
       <Container>
         <div className="grid overflow-hidden rounded-[28px] bg-brand-900 lg:grid-cols-[1fr_1.4fr]">
-          <div className="relative hidden bg-cover bg-center lg:block" style={{ backgroundImage: `url("${images.heroSlides[4]}")` }}>
+          <div className="relative hidden bg-cover bg-center lg:block" style={{ backgroundImage: `url("${images.quotePanel}")` }}>
             <div className="absolute inset-0 bg-gradient-to-t from-brand-900 via-brand-900/40 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-10 text-white">
               <p className="font-heading text-2xl font-bold">Prefer to talk?</p>
