@@ -91,7 +91,7 @@ export function QuoteForm({ wide = false }: { wide?: boolean }) {
             Thank you! Your request has been received. Our team will contact you shortly.
           </p>
         )}
-        <button type="submit" disabled={pending} className="mt-5 bg-accent-500 px-2.5 py-2.5 text-[14px] text-brand-900 uppercase transition hover:bg-accent-600 disabled:opacity-60">
+        <button type="submit" disabled={pending} className="mt-7 bg-accent-500 px-7 py-3.5 text-[15px] font-semibold text-brand-900 transition hover:bg-accent-600 disabled:opacity-60">
           {pending ? "Sending…" : "Request Quote"}
         </button>
       </form>

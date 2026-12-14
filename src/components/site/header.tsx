@@ -20,13 +20,10 @@ export function Socials({ className = "", iconClass = "h-5 w-5" }: { className?:
   );
 }
 
-/**
- * Top bar + main header. On the homepage the header is white; on inner
- * pages it sits transparently over the page banner, as on the live site.
- */
+/** Top bar + main header, which sits transparently over each page's photo banner. */
 export function SiteHeader() {
   const pathname = usePathname();
-  const transparent = pathname !== "/";
+  const transparent = true;
   // The menu is open only on the page where it was opened, so it closes on navigation.
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
@@ -59,15 +56,16 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-[15px] transition ${
-                  isActive(item.href) ? "text-accent-500" : transparent ? "text-white hover:text-accent-500" : "text-brand-900 hover:text-accent-500"
+                aria-current={isActive(item.href) ? "page" : undefined}
+                className={`relative py-2 text-[15px] transition after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:bg-accent-500 after:transition-transform ${
+                  isActive(item.href) ? "text-accent-500 after:scale-x-100" : "text-white after:scale-x-0 hover:text-accent-500 hover:after:scale-x-100"
                 }`}
               >
                 {item.label}
               </Link>
             ))}
           </nav>
-          <a href={contact.whatsappBooking} target="_blank" rel="noreferrer" className="hidden bg-accent-500 px-[45px] py-[12px] text-[15px] text-brand-900 transition hover:bg-accent-600 lg:inline-block">
+          <a href={contact.whatsappBooking} target="_blank" rel="noreferrer" className="hidden bg-accent-500 px-8 py-3 text-[15px] font-semibold text-brand-900 transition hover:bg-accent-600 lg:inline-block">
             BOOK CALL
           </a>
           <button
