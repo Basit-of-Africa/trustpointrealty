@@ -48,7 +48,7 @@ export function HeroSlideshow({ slides }: { slides: string[] }) {
       </div>
 
       {slides.length > 1 && (
-        <div className="absolute right-5 bottom-[140px] z-10 short:bottom-[110px] hidden gap-2 sm:flex lg:right-[max(20px,calc((100vw-1240px)/2+20px))]">
+        <div className="absolute right-[70px] bottom-[190px] z-10 short:bottom-[160px] hidden gap-2 lg:flex lg:right-[max(70px,calc((100vw-1240px)/2+70px))]">
           {slides.map((src, i) => (
             <button
               key={src}

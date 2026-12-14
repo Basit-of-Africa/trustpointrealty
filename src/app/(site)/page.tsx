@@ -24,7 +24,7 @@ export default function HomePage() {
   return (
     <>
       {/* Cinematic full-screen hero: the header floats over it; stats sit on its bottom edge. */}
-      <section className="relative flex min-h-[720px] flex-col overflow-hidden bg-brand-900 lg:min-h-[calc(100svh-65px)]">
+      <section className="relative flex min-h-[720px] flex-col overflow-hidden bg-brand-900 sm:py-[50px] lg:min-h-[calc(100svh-65px)]">
         <HeroSlideshow slides={images.heroSlides} />
         {/* Grade: navy wash from the left, deep fade at the bottom, vignette, grain */}
         <div className="absolute inset-0 bg-gradient-to-r from-brand-900/95 via-brand-900/60 to-brand-900/10" />
@@ -32,13 +32,9 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(4,11,32,0.65)_100%)]" />
         <div className="hero-grain pointer-events-none absolute inset-0" />
 
-        <Container className="relative flex w-full flex-1 items-center pt-[96px] pb-6 short:pt-[80px] short:pb-3">
+        <Container className="relative flex w-full flex-1 items-center pt-[96px] pb-6 sm:px-[70px] sm:pt-[56px] short:pt-[40px] short:pb-3">
           <div className="max-w-[880px]">
-            <p className="hero-rise flex items-center gap-3 font-heading text-[13px] font-bold tracking-[0.18em] text-accent-500 uppercase lg:text-[14px]" style={{ animationDelay: "150ms" }}>
-              <span className="h-px w-10 bg-accent-500" aria-hidden />
-              <span className="max-w-[640px] text-balance">{hero.kicker.replace(/^#/, "")}</span>
-            </p>
-            <h1 className="hero-rise mt-5 max-w-[800px] text-5xl leading-[1.04] font-bold tracking-tight text-white drop-shadow-[0_4px_30px_rgba(4,11,32,0.6)] sm:text-6xl lg:text-[78px] short:text-[56px]" style={{ animationDelay: "350ms" }}>
+            <h1 className="hero-rise max-w-[800px] text-5xl leading-[1.04] font-bold tracking-tight text-white drop-shadow-[0_4px_30px_rgba(4,11,32,0.6)] sm:text-6xl lg:text-[78px] short:text-[56px]" style={{ animationDelay: "200ms" }}>
               {heroTitle.lead} <span className="text-accent-500">{heroTitle.last}</span>
             </h1>
             <p className="hero-rise mt-6 max-w-[580px] text-lg short:mt-4 short:text-base leading-relaxed text-white/85" style={{ animationDelay: "600ms" }}>{hero.text}</p>
@@ -48,7 +44,7 @@ export default function HomePage() {
             </div>
           </div>
         </Container>
-        <Container className="hero-rise relative w-full pb-6" style={{ animationDelay: "1000ms" }}>
+        <Container className="hero-rise relative w-full pb-6 sm:px-[70px] sm:pb-0" style={{ animationDelay: "1000ms" }}>
           <StatsRow compact className="border-t border-white/20 pt-4 short:pt-1" />
         </Container>
       </section>
