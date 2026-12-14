@@ -32,7 +32,7 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(4,11,32,0.65)_100%)]" />
         <div className="hero-grain pointer-events-none absolute inset-0" />
 
-        <Container className="relative flex w-full flex-1 items-center pt-[96px] pb-6 sm:px-[70px] sm:pt-[56px] short:pt-[40px] short:pb-3">
+        <Container className="relative flex w-full flex-1 items-center pt-[96px] pb-14 sm:px-[70px] sm:pt-[56px] sm:pb-[100px] short:pt-[40px] short:pb-16">
           <div className="max-w-[880px]">
             <h1 className="hero-rise max-w-[800px] text-5xl leading-[1.04] font-bold tracking-tight text-white drop-shadow-[0_4px_30px_rgba(4,11,32,0.6)] sm:text-6xl lg:text-[78px] short:text-[56px]" style={{ animationDelay: "200ms" }}>
               {heroTitle.lead} <span className="text-accent-500">{heroTitle.last}</span>

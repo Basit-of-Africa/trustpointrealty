@@ -48,7 +48,7 @@ export function HeroSlideshow({ slides }: { slides: string[] }) {
       </div>
 
       {slides.length > 1 && (
-        <div className="absolute right-[70px] bottom-[240px] z-10 short:bottom-[210px] hidden gap-2 lg:flex lg:right-[max(70px,calc((100vw-1240px)/2+70px))]">
+        <div className="absolute top-1/2 right-6 z-10 hidden -translate-y-1/2 flex-col gap-2 lg:flex xl:right-10">
           {slides.map((src, i) => (
             <button
               key={src}
@@ -57,15 +57,15 @@ export function HeroSlideshow({ slides }: { slides: string[] }) {
                 setIndex(i);
                 setCycle((c) => c + 1);
               }}
-              className="group relative h-6 w-10"
+              className="group relative h-10 w-6"
               aria-label={`Show slide ${i + 1} of ${slides.length}`}
               aria-current={i === index}
             >
-              <span className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 overflow-hidden rounded-full bg-white/30 group-hover:bg-white/50">
+              <span className="absolute inset-y-0 left-1/2 w-[3px] -translate-x-1/2 overflow-hidden rounded-full bg-white/30 group-hover:bg-white/50">
                 {i === index && (
                   <span
                     key={`${index}-${cycle}`}
-                    className={`block h-full bg-accent-500 ${still ? "w-full" : "hero-progress"}`}
+                    className={`block w-full bg-accent-500 ${still ? "h-full" : "hero-progress-v"}`}
                     style={{ animationDuration: `${SLIDE_MS}ms` }}
                   />
                 )}
